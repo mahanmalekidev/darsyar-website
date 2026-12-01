@@ -1,0 +1,6 @@
+{
+  "name": "دانش‌یار — مدیریت مطالعه",
+  "description": "اپلیکیشن مدیریت مطالعه، زمان‌سنج تمرکز، مرور فاصله‌دار، آزمون‌ها و تکالیف درسی با تقویم جلالی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

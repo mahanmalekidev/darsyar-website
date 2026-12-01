@@ -1,0 +1,490 @@
+import { AppData, SubjectColorId, SubjectIconId } from '../types/study';
+import { addDaysISO, getTodayISO } from '../utils/jalali';
+
+export interface SubjectColorMeta {
+  id: SubjectColorId;
+  label: string;
+  hex: string;
+  bgSoft: string;
+  text: string;
+  ring: string;
+  solidBg: string;
+}
+
+export const SUBJECT_COLORS: Record<SubjectColorId, SubjectColorMeta> = {
+  indigo: {
+    id: 'indigo',
+    label: 'نیلی',
+    hex: '#4F46E5',
+    bgSoft: 'bg-indigo-500/12 dark:bg-indigo-400/15',
+    text: 'text-indigo-600 dark:text-indigo-400',
+    ring: 'ring-indigo-500/30',
+    solidBg: 'bg-indigo-600',
+  },
+  blue: {
+    id: 'blue',
+    label: 'آبی الکتریک',
+    hex: '#2563EB',
+    bgSoft: 'bg-blue-500/12 dark:bg-blue-400/15',
+    text: 'text-blue-600 dark:text-blue-400',
+    ring: 'ring-blue-500/30',
+    solidBg: 'bg-blue-600',
+  },
+  violet: {
+    id: 'violet',
+    label: 'بنفش ملایم',
+    hex: '#7C3AED',
+    bgSoft: 'bg-violet-500/12 dark:bg-violet-400/15',
+    text: 'text-violet-600 dark:text-violet-400',
+    ring: 'ring-violet-500/30',
+    solidBg: 'bg-violet-600',
+  },
+  emerald: {
+    id: 'emerald',
+    label: 'زمردی',
+    hex: '#059669',
+    bgSoft: 'bg-emerald-500/12 dark:bg-emerald-400/15',
+    text: 'text-emerald-600 dark:text-emerald-400',
+    ring: 'ring-emerald-500/30',
+    solidBg: 'bg-emerald-600',
+  },
+  amber: {
+    id: 'amber',
+    label: 'کهربایی',
+    hex: '#D97706',
+    bgSoft: 'bg-amber-500/12 dark:bg-amber-400/15',
+    text: 'text-amber-600 dark:text-amber-400',
+    ring: 'ring-amber-500/30',
+    solidBg: 'bg-amber-600',
+  },
+  rose: {
+    id: 'rose',
+    label: 'رز',
+    hex: '#E11D48',
+    bgSoft: 'bg-rose-500/12 dark:bg-rose-400/15',
+    text: 'text-rose-600 dark:text-rose-400',
+    ring: 'ring-rose-500/30',
+    solidBg: 'bg-rose-600',
+  },
+  teal: {
+    id: 'teal',
+    label: 'فیروزه‌ای',
+    hex: '#0D9488',
+    bgSoft: 'bg-teal-500/12 dark:bg-teal-400/15',
+    text: 'text-teal-600 dark:text-teal-400',
+    ring: 'ring-teal-500/30',
+    solidBg: 'bg-teal-600',
+  },
+  slate: {
+    id: 'slate',
+    label: 'ذغالی',
+    hex: '#475569',
+    bgSoft: 'bg-slate-500/12 dark:bg-slate-400/15',
+    text: 'text-slate-600 dark:text-slate-300',
+    ring: 'ring-slate-500/30',
+    solidBg: 'bg-slate-600',
+  },
+};
+
+export const SUBJECT_ICONS: { id: SubjectIconId; label: string }[] = [
+  { id: 'book', label: 'کتاب' },
+  { id: 'calculator', label: 'ریاضی' },
+  { id: 'atom', label: 'فیزیک' },
+  { id: 'dna', label: 'زیست' },
+  { id: 'flask', label: 'شیمی' },
+  { id: 'globe', label: 'زبان و علوم انسانی' },
+  { id: 'pen', label: 'ادبیات' },
+  { id: 'cpu', label: 'کامپیوتر' },
+];
+
+export const DEFAULT_REVIEW_PRESETS: { label: string; intervals: number[] }[] = [
+  { label: 'استاندارد کنکوری (۱، ۳، ۷، ۱۴، ۳۰ روز)', intervals: [1, 3, 7, 14, 30] },
+  { label: 'فشرده امتحان (۱، ۲، ۴، ۷ روز)', intervals: [1, 2, 4, 7] },
+  { label: 'بلندمدت تثبیتی (۳، ۷، ۱۵، ۳۰، ۶۰ روز)', intervals: [3, 7, 15, 30, 60] },
+];
+
+export function createSeedData(onboardingCompleted = false): AppData {
+  const today = getTodayISO();
+  const yesterday = addDaysISO(today, -1);
+  const twoDaysAgo = addDaysISO(today, -2);
+  const threeDaysAgo = addDaysISO(today, -3);
+  const fourDaysAgo = addDaysISO(today, -4);
+  const fiveDaysAgo = addDaysISO(today, -5);
+
+  return {
+    version: 1,
+    subjects: [
+      {
+        id: 'sub_math',
+        name: 'حسابان و ریاضیات',
+        colorId: 'indigo',
+        iconId: 'calculator',
+        description: 'مباحث حد، پیوستگی، مشتق و کاربردهای انتگرال',
+        createdAt: `${fiveDaysAgo}T08:00:00`,
+      },
+      {
+        id: 'sub_physics',
+        name: 'فیزیک دوازدهم',
+        colorId: 'blue',
+        iconId: 'atom',
+        description: 'حرکت‌شناسی، دینامیک، نوسان و موج',
+        createdAt: `${fiveDaysAgo}T08:15:00`,
+      },
+      {
+        id: 'sub_chem',
+        name: 'شیمی آلی و معدنی',
+        colorId: 'violet',
+        iconId: 'flask',
+        description: 'استوکیومتری، ترمودینامیک و واکنش‌های اسید و باز',
+        createdAt: `${fiveDaysAgo}T08:30:00`,
+      },
+      {
+        id: 'sub_bio',
+        name: 'زیست‌شناسی',
+        colorId: 'emerald',
+        iconId: 'dna',
+        description: 'مولکول‌های اطلاعاتی، جریان اطلاعات و ژنتیک',
+        createdAt: `${fiveDaysAgo}T08:45:00`,
+      },
+      {
+        id: 'sub_lit',
+        name: 'ادبیات فارسی',
+        colorId: 'amber',
+        iconId: 'pen',
+        description: 'آرایه‌های ادبی، دستور زبان و قرابت معنایی',
+        createdAt: `${fiveDaysAgo}T09:00:00`,
+      },
+    ],
+    chapters: [
+      { id: 'ch_m1', subjectId: 'sub_math', title: 'فصل ۱: تابع و معادلات', order: 1 },
+      { id: 'ch_m2', subjectId: 'sub_math', title: 'فصل ۲: حد و پیوستگی', order: 2 },
+      { id: 'ch_m3', subjectId: 'sub_math', title: 'فصل ۳: مشتق و کاربردها', order: 3 },
+      { id: 'ch_p1', subjectId: 'sub_physics', title: 'فصل ۱: حرکت بر خط راست', order: 1 },
+      { id: 'ch_p2', subjectId: 'sub_physics', title: 'فصل ۲: دینامیک و قوانین نیوتن', order: 2 },
+      { id: 'ch_c1', subjectId: 'sub_chem', title: 'فصل ۱: اسیدها و بازها', order: 1 },
+      { id: 'ch_c2', subjectId: 'sub_chem', title: 'فصل ۲: الکتروشیمی', order: 2 },
+      { id: 'ch_b1', subjectId: 'sub_bio', title: 'فصل ۱: مولکول‌های اطلاعاتی', order: 1 },
+      { id: 'ch_b2', subjectId: 'sub_bio', title: 'فصل ۲: جریان اطلاعات در یاخته', order: 2 },
+      { id: 'ch_l1', subjectId: 'sub_lit', title: 'بخش ۱: دستور زبان و آرایه‌ها', order: 1 },
+    ],
+    topics: [
+      { id: 'top_m1', chapterId: 'ch_m1', subjectId: 'sub_math', title: 'توابع مثلثاتی و وارون', status: 'completed' },
+      { id: 'top_m2', chapterId: 'ch_m2', subjectId: 'sub_math', title: 'قضایای حد و رفع ابهام', status: 'completed' },
+      { id: 'top_m3', chapterId: 'ch_m2', subjectId: 'sub_math', title: 'پیوستگی در بازه و نقطه', status: 'completed' },
+      { id: 'top_m4', chapterId: 'ch_m3', subjectId: 'sub_math', title: 'قواعد مشتق‌گیری و قاعده زنجیره‌ای', status: 'in_progress' },
+      { id: 'top_m5', chapterId: 'ch_m3', subjectId: 'sub_math', title: 'بهینه‌سازی و اکسترمم‌ها', status: 'not_started' },
+
+      { id: 'top_p1', chapterId: 'ch_p1', subjectId: 'sub_physics', title: 'نمودارهای مکان-زمان و سرعت-زمان', status: 'completed' },
+      { id: 'top_p2', chapterId: 'ch_p1', subjectId: 'sub_physics', title: 'حرکت با شتاب ثابت و سقوط آزاد', status: 'completed' },
+      { id: 'top_p3', chapterId: 'ch_p2', subjectId: 'sub_physics', title: 'نیروی اصطکاک و کشش نخ', status: 'in_progress' },
+      { id: 'top_p4', chapterId: 'ch_p2', subjectId: 'sub_physics', title: 'تکانه و قانون دوم نیوتن', status: 'not_started' },
+
+      { id: 'top_c1', chapterId: 'ch_c1', subjectId: 'sub_chem', title: 'محاسبه pH و ثابت یونش', status: 'completed' },
+      { id: 'top_c2', chapterId: 'ch_c1', subjectId: 'sub_chem', title: 'تیتر کردن و خنثی‌سازی', status: 'in_progress' },
+      { id: 'top_c3', chapterId: 'ch_c2', subjectId: 'sub_chem', title: 'سلول‌های گالوانی و پتانسیل الکترود', status: 'not_started' },
+
+      { id: 'top_b1', chapterId: 'ch_b1', subjectId: 'sub_bio', title: 'ساختار دنا و همانندسازی', status: 'completed' },
+      { id: 'top_b2', chapterId: 'ch_b2', subjectId: 'sub_bio', title: 'رونویسی و تنظیم بیان ژن', status: 'in_progress' },
+
+      { id: 'top_l1', chapterId: 'ch_l1', subjectId: 'sub_lit', title: 'تشبیه، استعاره و مجاز', status: 'completed' },
+      { id: 'top_l2', chapterId: 'ch_l1', subjectId: 'sub_lit', title: 'ساختار جملات و نقش‌های دستوری', status: 'not_started' },
+    ],
+    sessions: [
+      {
+        id: 'ses_1',
+        subjectId: 'sub_math',
+        topicId: 'top_m4',
+        durationMinutes: 50,
+        startedAt: `${today}T08:15:00`,
+        endedAt: `${today}T09:05:00`,
+        date: today,
+        note: 'حل ۲۵ تست از قاعده زنجیره‌ای و مشتق توابع مرکب',
+      },
+      {
+        id: 'ses_2',
+        subjectId: 'sub_physics',
+        topicId: 'top_p3',
+        durationMinutes: 45,
+        startedAt: `${today}T10:00:00`,
+        endedAt: `${today}T10:45:00`,
+        date: today,
+        note: 'مرور مسائل اصطکاک ایستایی و جنبشی',
+      },
+      {
+        id: 'ses_3',
+        subjectId: 'sub_chem',
+        topicId: 'top_c2',
+        durationMinutes: 40,
+        startedAt: `${yesterday}T16:30:00`,
+        endedAt: `${yesterday}T17:10:00`,
+        date: yesterday,
+        note: 'تمرین نمودارهای تیتراسیون اسید قوی با باز قوی',
+      },
+      {
+        id: 'ses_4',
+        subjectId: 'sub_bio',
+        topicId: 'top_b2',
+        durationMinutes: 60,
+        startedAt: `${yesterday}T18:00:00`,
+        endedAt: `${yesterday}T19:00:00`,
+        date: yesterday,
+        note: 'خلاصه‌نویسی مراحل رونویسی و پردازش رنا',
+      },
+      {
+        id: 'ses_5',
+        subjectId: 'sub_math',
+        topicId: 'top_m2',
+        durationMinutes: 75,
+        startedAt: `${twoDaysAgo}T15:00:00`,
+        endedAt: `${twoDaysAgo}T16:15:00`,
+        date: twoDaysAgo,
+      },
+      {
+        id: 'ses_6',
+        subjectId: 'sub_lit',
+        topicId: 'top_l1',
+        durationMinutes: 35,
+        startedAt: `${threeDaysAgo}T19:00:00`,
+        endedAt: `${threeDaysAgo}T19:35:00`,
+        date: threeDaysAgo,
+      },
+      {
+        id: 'ses_7',
+        subjectId: 'sub_physics',
+        topicId: 'top_p2',
+        durationMinutes: 55,
+        startedAt: `${fourDaysAgo}T17:00:00`,
+        endedAt: `${fourDaysAgo}T17:55:00`,
+        date: fourDaysAgo,
+      },
+      {
+        id: 'ses_8',
+        subjectId: 'sub_chem',
+        topicId: 'top_c1',
+        durationMinutes: 50,
+        startedAt: `${fiveDaysAgo}T16:00:00`,
+        endedAt: `${fiveDaysAgo}T16:50:00`,
+        date: fiveDaysAgo,
+      },
+    ],
+    tasks: [
+      {
+        id: 'tsk_1',
+        title: 'حل سری تمرین ۲ مشتق زنجیره‌ای',
+        description: 'تمرین‌های صفحه ۴۸ تا ۵۲ کتاب درسی به همراه ۱۰ تست زمان‌دار',
+        subjectId: 'sub_math',
+        dueDate: today,
+        priority: 'high',
+        completed: false,
+        createdAt: `${twoDaysAgo}T10:00:00`,
+      },
+      {
+        id: 'tsk_2',
+        title: 'خلاصه‌نویسی نکات قانون دوم نیوتن',
+        description: 'تهیه برگه جمع‌بندی فرمول‌ها و نمودارهای نیرو',
+        subjectId: 'sub_physics',
+        dueDate: addDaysISO(today, 1),
+        priority: 'medium',
+        completed: false,
+        createdAt: `${yesterday}T11:00:00`,
+      },
+      {
+        id: 'tsk_3',
+        title: 'تکمیل تمرین‌های تیتراسیون شیمی',
+        description: 'حل مسائل استوکیومتری واکنش‌های خنثی‌سازی',
+        subjectId: 'sub_chem',
+        dueDate: addDaysISO(today, 3),
+        priority: 'medium',
+        completed: false,
+        createdAt: `${yesterday}T14:00:00`,
+      },
+      {
+        id: 'tsk_4',
+        title: 'مرور آرایه‌های تشبیه و استعاره',
+        description: 'بررسی ۲۰ بیت نمونه از آزمون‌های سال گذشته',
+        subjectId: 'sub_lit',
+        dueDate: yesterday,
+        priority: 'low',
+        completed: true,
+        completedAt: `${yesterday}T20:15:00`,
+        createdAt: `${threeDaysAgo}T09:00:00`,
+      },
+      {
+        id: 'tsk_5',
+        title: 'تست‌زنی فصل مولکول‌های اطلاعاتی',
+        description: '۳۰ تست تالیفی با بررسی کامل پاسخ‌نامه',
+        subjectId: 'sub_bio',
+        dueDate: twoDaysAgo,
+        priority: 'high',
+        completed: true,
+        completedAt: `${twoDaysAgo}T18:30:00`,
+        createdAt: `${fourDaysAgo}T12:00:00`,
+      },
+    ],
+    exams: [
+      {
+        id: 'exm_1',
+        title: 'آزمون میان‌ترم حسابان (حد و مشتق)',
+        subjectId: 'sub_math',
+        date: addDaysISO(today, 3),
+        time: '09:00',
+        description: 'بودجه‌بندی: فصل‌های ۱ و ۲ کامل + بخش اول فصل ۳ تا سر بهینه‌سازی',
+        completed: false,
+        createdAt: `${fiveDaysAgo}T09:00:00`,
+      },
+      {
+        id: 'exm_2',
+        title: 'آزمون آزمایشی جامع فیزیک و شیمی',
+        subjectId: 'sub_physics',
+        date: addDaysISO(today, 8),
+        time: '08:30',
+        description: 'فصل حرکت‌شناسی، دینامیک و اسید و باز — ۴۵ سوال تستی',
+        completed: false,
+        createdAt: `${fourDaysAgo}T10:00:00`,
+      },
+      {
+        id: 'exm_3',
+        title: 'ارزشیابی مستمر زیست‌شناسی',
+        subjectId: 'sub_bio',
+        date: addDaysISO(today, 14),
+        time: '10:30',
+        description: 'فصل اول و دوم کتاب درسی به همراه شکل‌های مهم',
+        completed: false,
+        createdAt: `${threeDaysAgo}T11:00:00`,
+      },
+      {
+        id: 'exm_4',
+        title: 'کوئیز ادبیات و آرایه‌ها',
+        subjectId: 'sub_lit',
+        date: twoDaysAgo,
+        time: '11:00',
+        description: 'ارزیابی مبحث تشبیه، استعاره و مجاز',
+        completed: true,
+        createdAt: `${fiveDaysAgo}T12:00:00`,
+      },
+    ],
+    reviews: [
+      {
+        id: 'rev_1',
+        topicId: 'top_m2',
+        subjectId: 'sub_math',
+        intervals: [1, 3, 7, 14, 30],
+        currentStep: 2,
+        nextDueDate: today, // Due today!
+        history: [
+          { id: 'rh_1', date: fourDaysAgo, completedAt: `${fourDaysAgo}T18:00:00`, intervalDays: 1, note: 'مرور نکات رفع ابهام صفر صفرم' },
+          { id: 'rh_2', date: yesterday, completedAt: `${yesterday}T18:20:00`, intervalDays: 3, note: 'تسلط کامل بر قضیه فشردگی' },
+        ],
+        status: 'active',
+        createdAt: `${fiveDaysAgo}T10:00:00`,
+      },
+      {
+        id: 'rev_2',
+        topicId: 'top_p1',
+        subjectId: 'sub_physics',
+        intervals: [1, 3, 7, 14],
+        currentStep: 1,
+        nextDueDate: yesterday, // Overdue!
+        history: [
+          { id: 'rh_3', date: fourDaysAgo, completedAt: `${fourDaysAgo}T19:00:00`, intervalDays: 1, note: 'تحلیل شیب و مساحت سطح زیر نمودار' },
+        ],
+        status: 'active',
+        createdAt: `${fiveDaysAgo}T11:00:00`,
+      },
+      {
+        id: 'rev_3',
+        topicId: 'top_c1',
+        subjectId: 'sub_chem',
+        intervals: [1, 3, 7, 14, 30],
+        currentStep: 1,
+        nextDueDate: addDaysISO(today, 2), // Upcoming
+        history: [
+          { id: 'rh_4', date: yesterday, completedAt: `${yesterday}T17:30:00`, intervalDays: 1, note: 'فرمول‌های تقریب pH اسیدهای ضعیف' },
+        ],
+        status: 'active',
+        createdAt: `${twoDaysAgo}T10:00:00`,
+      },
+      {
+        id: 'rev_4',
+        topicId: 'top_b1',
+        subjectId: 'sub_bio',
+        intervals: [1, 3, 7],
+        currentStep: 3,
+        nextDueDate: threeDaysAgo,
+        history: [
+          { id: 'rh_5', date: addDaysISO(today, -12), completedAt: `${addDaysISO(today, -12)}T17:00:00`, intervalDays: 1 },
+          { id: 'rh_6', date: addDaysISO(today, -9), completedAt: `${addDaysISO(today, -9)}T17:00:00`, intervalDays: 3 },
+          { id: 'rh_7', date: twoDaysAgo, completedAt: `${twoDaysAgo}T17:00:00`, intervalDays: 7 },
+        ],
+        status: 'completed',
+        createdAt: `${addDaysISO(today, -13)}T10:00:00`,
+      },
+    ],
+    events: [
+      {
+        id: 'evt_1',
+        title: 'تحویل پروژه آزمایشگاه فیزیک',
+        date: addDaysISO(today, 5),
+        note: 'گزارش کار آزمایش اصطکاک و محاسبه خطا',
+      },
+      {
+        id: 'evt_2',
+        title: 'جلسه رفع اشکال ریاضی',
+        date: addDaysISO(today, 2),
+        note: 'ساعت ۱۶ در مدرسه / کلاس آنلاین',
+      },
+    ],
+    settings: {
+      studentName: 'سارا محمدی',
+      studyGoalDailyMinutes: 180,
+      themeMode: 'light',
+      usePersianDigits: true,
+      onboardingCompleted,
+      soundEnabled: true,
+      defaultFocusMinutes: 25,
+      defaultShortBreakMinutes: 5,
+      defaultLongBreakMinutes: 15,
+      notifications: {
+        examsEnabled: true,
+        examDaysBefore: 2,
+        reviewsEnabled: true,
+        tasksEnabled: true,
+        studyReminderEnabled: true,
+        studyReminderTime: '17:00',
+      },
+    },
+  };
+}
+
+export function createEmptyData(studentName = 'دانش‌آموز'): AppData {
+  return {
+    version: 1,
+    subjects: [],
+    chapters: [],
+    topics: [],
+    sessions: [],
+    tasks: [],
+    exams: [],
+    reviews: [],
+    events: [],
+    settings: {
+      studentName,
+      studyGoalDailyMinutes: 180,
+      themeMode: 'light',
+      usePersianDigits: true,
+      onboardingCompleted: true,
+      soundEnabled: true,
+      defaultFocusMinutes: 25,
+      defaultShortBreakMinutes: 5,
+      defaultLongBreakMinutes: 15,
+      notifications: {
+        examsEnabled: true,
+        examDaysBefore: 2,
+        reviewsEnabled: true,
+        tasksEnabled: true,
+        studyReminderEnabled: false,
+        studyReminderTime: '17:00',
+      },
+    },
+  };
+}
